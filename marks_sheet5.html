@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>mark sheet 5</title>
+</head>
+
+<body>
+    <p> Name<input type="text" onchange="(event.target.value)" id="demo1"></p>
+    <p> class:<input type="text" onchange="(event.target.value)" id="demo2"></p>
+    <p> telugu:<input type="number" onchange="telugu(event.target.value)" id="demo3"></p>
+    <p> hindi:<input type="number" onchange="hindi(event.target.value)" id="demo4"></p>
+    <p> english:<input type="number" onchange="english(event.target.value)" id="demo5"></p>
+    <p> maths:<input type="number" onchange="maths(event.target.value)" id="demo6"></p>
+    <p> science:<input type="number" onchange="science(event.target.value)" id="demo7"></p>
+    <p> social:<input type="number" onchange="social(event.target.value)" id="demo8"></p>
+
+    <p><button onclick="button()"> submit</button>
+        <button onclick="button2()"> delete</button>
+        <button onclick="button3()"> shift</button>
+        <button onclick="button4()"> unshift</button>
+    </p>
+
+
+    <table border=" 1px " width="400px" height="100px">
+        <tr>
+            <td><b>Name</b></td>
+
+            <td><b>class</b></td>
+            <td><b>telugu</b></td>
+            <td><b>hindi</b></td>
+            <td><b>english</b></td>
+            <td><b>maths</b></td>
+            <td><b>science</b></td>
+            <td><b>social</b></td>
+            <td><b>marks</b></td>
+            <td><b>total</b></td>
+            <td><b>Percentage</b></td>
+            <td><b>pass/fail</b></td>
+        </tr>
+        <tbody id="sum">
+
+        </tbody>
+    </table>
+
+    <script>
+        var rao = "";
+        function telugu(tel) {
+            if (tel > 0 & tel <= 100) {
+                if (tel >= 35) {
+                    rao = "p"
+                }
+                else  {
+                    rao = "F"
+                }
+            } else {
+                alert("please enter correct value")
+            }
+        }
+
+        function hindi(hin) {
+            if (hin > 0 & hin < 100) {
+
+            } else {
+                alert("please enter correct value")
+
+            }
+        }
+
+        function english(eng) {
+
+
+            if (eng > 0 & eng < 100) {
+
+            } else {
+                alert("please enter correct value")
+
+            }
+        }
+
+        function maths(mat) {
+            if (mat > 0 & mat < 100) {
+
+            } else {
+                alert("please enter correct value")
+            }
+        }
+
+        function science(sci) {
+            if (sci > 0 & sci < 100) {
+
+            } else {
+                alert("please enter correct value")
+            }
+        }
+        function social(soc) {
+            if (soc > 0 & soc < 100) {
+
+            } else {
+                alert("please enter correct value")
+            }
+        }
+        let school = [];
+        function button() {
+            Name = document.getElementById("demo1").value
+            class1 = document.getElementById("demo2").value
+            telugu = document.getElementById("demo3").value
+            hindi = document.getElementById("demo4").value
+            english = document.getElementById("demo5").value
+            maths = document.getElementById("demo6").value
+            science = document.getElementById("demo7").value
+            social = document.getElementById("demo8").value
+
+            passed = 0;
+
+            if (telugu >= 35) {
+            }
+            else {
+                passed++;
+            }
+
+            if (hindi >= 35) {
+            }
+            else {
+                passed++;
+            }
+
+            if (english >= 35) {
+
+            } else {
+                passed++;
+            }
+
+            if (maths >= 35) {
+
+            } else {
+                passed++;
+            }
+
+            if (science >= 35) {
+
+            } else {
+                passed++;
+            }
+            if (social >= 35) {
+
+            } else {
+                passed++;
+            }
+
+            if (telugu == '') {
+                alert("please enter telugu marks");
+                return false;
+            }
+
+            if (hindi == '') {
+                alert("please enter hindi marks")
+                return true;
+            }
+
+            if (english == '') {
+                alert("please enter english marks")
+                return true;
+            }
+
+            if (maths == '') {
+                alert('please enter maths marks')
+                return true;
+            }
+
+            if (science == '') {
+                alert('please enter science marks')
+                return true;
+            }
+            if (social == '') {
+                alert('please enter social marks ')
+                return true;
+            }
+            var total = Number(telugu) + Number(hindi) + Number(english) + Number(maths) + Number(science) + Number(social);
+
+            var marks = 600;
+
+            var all = total / marks * 100;
+
+
+            var mgm = {
+                name: Name,
+                class: class1,
+                tel: telugu,
+                telr:rao,
+                hin: hindi,
+                eng: english,
+                mat: maths,
+                sci: science,
+                soc: social,
+                tot: total,
+                mar: marks,
+                ai: all,
+                pass: ""
+            }
+            if (passed > 0) {
+                mgm.pass = "Fail"
+            } else {
+                mgm.pass = "Pass"
+
+            }
+            school.push(mgm);
+            console.log(school);
+
+            var vishnu = "";
+            for (i = 0; i < school.length; i++) {
+                vishnu += "<tr><td>" + school[i].name + "</td><td>" + school[i].class + "</td>" + "<td>" + school[i].tel + school[i].telr+ "</td>" + "<td>" + school[i].hin + "</td>"
+                    + "<td>" + school[i].eng + "</td>" + "<td>" + school[i].mat + "</td>" + "<td>" + school[i].sci + "</td>" + "<td>" + school[i].soc + "</td>"
+                    + "<td>" + school[i].tot + "</td>" + "<td>" + school[i].mar + "</td>" + "<td>" + school[i].ai + "<td>" + school[i].pass + "</td>" + "</td></tr>"
+            }
+            document.getElementById("sum").innerHTML = vishnu;
+            passed = 0;
+        }
+
+        function button2() {
+            school.pop()
+
+            var vishnu = "";
+            for (i = 0; i < school.length; i++) {
+                vishnu += "<tr><td>" + school[i].name + "</td><td>" + school[i].class + "</td>" + "<td>" + school[i].tel + "</td>" + "<td>" + school[i].hin + "</td>"
+                    + "<td>" + school[i].eng + "</td>" + "<td>" + school[i].mat + "</td>" + "<td>" + school[i].sci + "</td>" + "<td>" + school[i].soc + "</td>"
+                    + "<td>" + school[i].tot + "</td>" + "<td>" + school[i].mar + "</td>" + "<td>" + school[i].ai + "</td></tr>"
+            }
+            document.getElementById("sum").innerHTML = vishnu
+            passed = 0
+        }
+
+        function button3() {
+            school.shift()
+            console.log(school);
+
+
+            var vishnu = "";
+            for (i = 0; i < school.length; i++) {
+                vishnu += "<tr><td>" + school[i].name + "</td><td>" + school[i].class + "</td>" + "<td>" + school[i].tel + "</td>" + "<td>" + school[i].hin + "</td>"
+                    + "<td>" + school[i].eng + "</td>" + "<td>" + school[i].mat + "</td>" + "<td>" + school[i].sci + "</td>" + "<td>" + school[i].soc + "</td>"
+                    + "<td>" + school[i].tot + "</td>" + "<td>" + school[i].mar + "</td>" + "<td>" + school[i].ai + "</td></tr>"
+            }
+            document.getElementById("sum").innerHTML = vishnu
+            passed = 0
+        }
+        function button4() {
+            school.unshift()
+            console.log(school);
+
+
+            var vishnu = "";
+            for (i = 0; i < school.length; i++) {
+                vishnu += "<tr><td>" + school[i].name + "</td><td>" + school[i].class + "</td>" + "<td>" + school[i].tel + "</td>" + "<td>" + school[i].hin + "</td>"
+                    + "<td>" + school[i].eng + "</td>" + "<td>" + school[i].mat + "</td>" + "<td>" + school[i].sci + "</td>" + "<td>" + school[i].soc + "</td>"
+                    + "<td>" + school[i].tot + "</td>" + "<td>" + school[i].mar + "</td>" + "<td>" + school[i].ai + "</td></tr>"
+            }
+            document.getElementById("sum").innerHTML = vishnu
+        }
+    </script>
+</body>
+
+</html>
